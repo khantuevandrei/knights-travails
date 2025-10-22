@@ -21,6 +21,8 @@ function knightMoves(start, end) {
     const current = queue.shift();
     if (current.position.join(",") === end.join(",")) {
       //reconstruct path
+      reconstructPath(current);
+      break;
     } else {
       //generate moves
       const possibleMoves = moves.map((move) => {
@@ -46,12 +48,13 @@ function knightMoves(start, end) {
   }
 }
 
-function reconstructPath() {}
-
-function announceResult() {
-  const result = `You made it in ${movesMade} moves! Here's your path:`;
-  console.log(result);
-  visitedSquares.forEach((square) => console.log(square));
+function reconstructPath(current) {
+  const path = [];
+  let temp = current;
+  while (temp !== null) {
+    path.unshift(temp.position);
+    temp = temp.parent;
+  }
+  console.log(`You made it in ${path.length - 1} moves! Here's your path:`);
+  path.forEach((pos) => console.log(pos));
 }
-
-//use BFS to generate all possible moves, enqueue moves if not visited & in bounds
